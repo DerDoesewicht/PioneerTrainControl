@@ -1,15 +1,3 @@
-
-
-https://github.com/user-attachments/assets/ef5a06bd-db2f-4484-967b-cfedde6104e0
-
-
-
-https://github.com/user-attachments/assets/b1cf0e54-8976-45df-b3bc-9fa87e5be992
-
-
-
-https://github.com/user-attachments/assets/559ee9fa-f7d2-4e48-aaa2-1b24a0ee0dce
-
 # Pioneer Train Control 1.1.0
 
 **Your trains. Your rules.**
@@ -20,8 +8,7 @@ Choose what each freight wagon loads or unloads at each station, set an individu
 
 ![Per-item load and unload targets with AND in Pioneer Train Control 1.1.0](docs/images/item-rules.png)
 
-[Watch the gameplay demo — 54 seconds, silent MP4](docs/media/train-control-demo.mp4)
-
+[[Watch the gameplay demo — 54 seconds, https://github.com/user-attachments/assets/ef5a06bd-db2f-4484-967b-cfedde6104e0
 ## One wagon. Two jobs. One stop.
 
 Unload motors, then load silica into the same wagon without sending the train around for another stop. Add an item row for each cargo, choose **Load** or **Unload**, enter its target and use **AND** to require the whole exchange.
