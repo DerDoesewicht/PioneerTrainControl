@@ -8,7 +8,10 @@ Lege für jeden Zug, Halt und Waggon fest, welche Ware geladen oder entladen wir
 
 ![Itemziele für Beladen und Entladen mit UND in Pioneer Train Control 1.1.0](docs/images/item-rules.png)
 
-[Gameplay-Demo ansehen — 54 Sekunden, https://github.com/user-attachments/assets/ef5a06bd-db2f-4484-967b-cfedde6104e0
+**Gameplay-Demo · 54 Sekunden · ohne Ton**
+
+https://github.com/user-attachments/assets/ef5a06bd-db2f-4484-967b-cfedde6104e0
+
 
 ## Ein Waggon. Zwei Aufgaben. Ein Halt.
 
