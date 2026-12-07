@@ -1,0 +1,55 @@
+# Pioneer Train Control 1.1.0
+
+## Deutsch
+
+### Neu
+
+- Train-Control-Tab im Bahnhofsfenster mit passendem Stationskontext.
+- Itemregeln je Zug, Halt und Waggon: Beladen oder Entladen, eigene Zielmenge je Item und zusätzliche Itemzeilen.
+- UND-/ODER-Verknüpfung der Itemziele je Waggon.
+- Entladen und danach Beladen desselben Waggons während eines Halts.
+- Gegenseitige Partnerauswahl und gemeinsame Abfahrt, sobald die gekoppelten Bedingungen erfüllt sind.
+- Band-/Rohrautomatik für eindeutige Anschlussrichtungen; explizite Frachtregeln haben Vorrang.
+
+### Korrekturen
+
+- Begrenzte Itemtransfers quittieren ihren abgearbeiteten Auftrag. Dadurch kann der native Dockablauf nach der Warenbewegung weiterlaufen, statt die Frachtplattform in WaitingForTransfer zu halten.
+- Ziele begrenzen die tatsächlich bewegte Menge. Bestehende native Filter und die Frachtsicherung bleiben wirksam.
+- Leere Waggons, gespeicherte Besuche und verwaiste Transferaufträge werden berücksichtigt; eine unklare Zuordnung bleibt gesperrt.
+- Wechsel zwischen Zügen und Fahrplanhalten sowie Bearbeitungszustand der Itemregeln korrigiert.
+- C4456-Variablenverschattung korrigiert; entsprechender Compilercheck enthalten.
+
+### Release-Bereinigung
+
+- Ausführliche Transfer-, periodische Zustands- und Layoutdiagnosen entfernt, einschließlich zugehöriger Diagnoseabfragen und Diagnosezeitstempel.
+- Sichtbare Status-/Sperrgründe, Startmeldungen und gezielte Warnungen bleiben erhalten.
+- VersionName/SemVersion/RemoteVersionRange: 1.1.0. Internes Version-Feld: 1.
+
+## English
+
+### Added
+
+- Train Control tab in the station window, opening the matching station context.
+- Per-train, per-stop and per-wagon item rows with load/unload direction and individual stock targets.
+- AND/OR matching for item goals within each wagon.
+- Unload then load the same wagon during one stop.
+- Reciprocal partner selection and coordinated departure once linked conditions are met.
+- Belt/pipe automation for unambiguous connection directions; explicit cargo rules take priority.
+
+### Fixed
+
+- Bounded item transfers acknowledge their completed request, allowing native docking to progress instead of leaving the cargo platform stuck in WaitingForTransfer.
+- Item targets limit actual moved quantities while native filters and cargo protection remain effective.
+- Empty wagons, saved visits and orphaned requests are handled; uncertain mappings remain blocked.
+- Train/stop selection and item-rule editing state corrected.
+- C4456 local-variable shadowing corrected and covered by a compiler check.
+
+### Release cleanup
+
+- Removed verbose transfer, periodic lifecycle and layout diagnostics, including their diagnostic reads and timestamps.
+- Retained visible status/block reasons, startup messages and targeted warnings.
+- VersionName/SemVersion/RemoteVersionRange: 1.1.0. Internal Version field: 1.
+
+## Validation / Prüfung
+
+The user confirmed rc.11 in game. Its supplied runtime log demonstrates repeated unload→load cycles and synchronized departures. Release cleanup passes all eight portable suites. The final Unreal/Shipping build and multiplayer are not locally validated; see VALIDATION-DE-EN.md.
