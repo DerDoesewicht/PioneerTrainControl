@@ -1,4 +1,6 @@
-# Pioneer Train Control 1.1.0
+# Pioneer Train Control 1.3.0
+
+**Releasevorbereitung 1.3.0:** Abschließende Windows-/Linux-Paketierung und Spielabnahme des neuen Modus Nicht zugeordnet sowie der Meilensteinergänzung stehen aus. Die Screenshots sind echte Aufnahmen des vorherigen Teststands.
 
 **Deine Züge. Deine Regeln.**
 
@@ -59,6 +61,51 @@ Die Oberfläche folgt der Spielsprache **Deutsch oder Englisch**.
 
 ![Train-Control-Tab im Bahnhofsfenster](docs/images/station-tab.png)
 
+## Gemischte Fracht nach Ziel verteilen
+
+Der **Train Control Splitter** hat unabhängige Einstellungen für Links, Mitte und Rechts. Weise jedem Ausgang einen Bahnhof mit Plattform zu und wähle über die durchsuchbare Checkboxliste bis zu **64 Items pro Ausgang** aus.
+
+| Ausgang | Modus | Ziel | Ausgewählte Items |
+| --- | --- | --- | --- |
+| Links | Automatisch | Plattform 1 | Motor und Silica |
+| Mitte | Automatisch | Plattform 2 | Kohle und Schwefel |
+| Rechts | Nicht zugeordnet | Lager über das angeschlossene Band | Alle keinem anderen Ausgang zugeordneten Items |
+
+Im Modus **Automatisch** wird jedes ausgewählte Item einzeln gegen den Ladebedarf des PTC-Zugs an der zugeordneten Plattform geprüft. Das Band muss tatsächlich zu dieser Plattform führen; die Auswahl stellt keine Verbindung her.
+
+**Offen** lässt alle Items ungefiltert passieren. **Geschlossen** sperrt den Ausgang.
+
+Neu in 1.3.0: **Nicht zugeordnet** lässt nur Ware passieren, die an keinem anderen Ausgang ausdrücklich ausgewählt ist. Zugeordnete Ware bleibt auch bei einem geschlossenen Ausgang, ohne Zug oder nach Erreichen des Ziels reserviert. Dies ist keine Überlaufregel für zugeordnete Items. Eine Plattform- oder eigene Itemauswahl ist für diesen Modus nicht nötig.
+
+Passende Ware wird im gemeinsamen Splitterinventar gesucht. Ein unpassendes Item im festen Ausgangsplatz verdeckt dadurch nicht länger passende Ware in anderen Plätzen. Items werden nicht gelöscht. Volle Ziele oder ein vollständig mit nicht weiterleitbarer Ware gefülltes Inventar können weiterhin Rückstau verursachen.
+
+![Mehrere Items für einen Splitterausgang auswählen](docs/images/splitter-item-selection.png)
+
+![Bahnhof und nummerierte Frachtplattform auswählen](docs/images/splitter-platform-selection.png)
+
+<details>
+<summary>Ausgangsmodus auswählen</summary>
+
+![Modusauswahl im bereitgestellten Spieltest](docs/images/splitter-modes.png)
+
+Diese Spielaufnahmen entstanden vor der neuen Option Nicht zugeordnet. Die Option ist in der Quellcode-Vorbereitung für 1.3.0 enthalten.
+
+</details>
+
+## Bandausgänge der Frachtplattform filtern
+
+Die **PTC-Frachtplattform** bietet pro Bandausgang einen eigenen Filter:
+
+- **Alle Items**: sämtliche Ware freigeben.
+- **Ausgewählte Items**: suchen und mehrere Items ankreuzen, bis zu 64 je Ausgang.
+- **Gesperrt**: den Ausgang schließen.
+
+Nicht passende Ware bleibt im Plattforminventar. Dieser Filter steuert die ausgehenden Bänder; die Itemzeilen des Zugs bestimmen weiterhin die Lade-/Entladeziele des Waggons. **Inventar / Plattform** öffnet die normalen Bedienelemente.
+
+Die Vorbereitung für 1.3.0 ergänzt die Plattform neben dem Splitter im bestehenden Tier-6-Meilenstein **Pioneer Train Control**. Bereits gekaufte Meilensteine erhalten das neue Rezept beim Laden des Spielstands. Beide Gebäude sind ihrer PTC-Baumenükategorie zugeordnet. Bedien- und Speicherprüfungen verwenden 300 m; für die normale Interaktion bleibt freie Sicht erforderlich.
+
+![Unabhängige Mehrfachfilter der PTC-Frachtplattform](docs/images/cargo-output-filter.png)
+
 ## Band- und Rohrautomatik
 
 Aktiviere die Anschlussautomatik für den Halt, damit PTC die Richtung aus eindeutigen Anschlüssen ableitet.
@@ -105,15 +152,15 @@ Mit **Kopieren und Vorlagen** kopierst du Haltregeln oder speicherst eine benann
 5. Für Entladen und Beladen am selben Halt UND wählen, Regel aktivieren und speichern.
 6. Den nächsten Dockvorgang beginnen und die Transportübersicht prüfen.
 
-## Neu in 1.1.0
+## Neu in 1.3.0
 
-Itemziele mit UND/ODER, Entladen→Beladen, Bahnhofstab, Anschlussautomatik und gegenseitige Partnerwahl. Abgearbeitete begrenzte Transfers quittieren ihren Auftrag, damit der native Dockablauf weiterläuft. Die ausführliche periodische Transferdiagnose wurde entfernt; sichtbare Wartegründe und gezielte Warnungen bleiben erhalten.
+Train Control Splitter und PTC-Frachtplattform ergänzen durchsuchbare, unabhängige Mehrfachfilter für Bänder. Splitterrouten zeigen Bahnhof und Plattform; Nicht zugeordnet bietet eine Route für sonst nicht zugewiesene Ware. Die Plattform kommt in den gemeinsamen Meilenstein, bestehende Freischaltungen bleiben erhalten. Die korrigierte Auswahl im gemeinsamen Inventar verarbeitet gemischten Bestand, ohne unzulässige Items auszugeben.
 
 [Vollständiger Changelog](CHANGELOG-DE-EN.md)
 
 ## Kompatibilität und Rückmeldungen
 
-Der 1.1.0-Deskriptor benötigt **SML ^3.12.1**. Wiederholte Itemwechsel und gemeinsame Abfahrten wurden im bereitgestellten Einzelspielertest bestätigt. Multiplayer, dedizierte Server und umfassendere Flüssigkeitsszenarien haben für diesen Stand noch keine abgeschlossene Laufzeitabnahme. Der Deskriptor kennzeichnet die Mod weiterhin als Beta.
+Die Vorbereitung für 1.3.0 setzt **SML ^3.12.1** voraus; Client und Server verwenden beide 1.3.0. Plattformfilter, Beladung und Animation wurden in den bereitgestellten Spieltests bestätigt. Der neue Modus Nicht zugeordnet und die Meilensteinmigration bestehen portable Logikprüfungen; abschließende Unreal-Builds und Spieltests einschließlich Linux-Server stehen noch aus.
 
 Bitte bei Fehlern PTC-Version, Spielversion, Log, Regeln, Filter sowie Waggon-/Plattformbestände vor und nach dem Transfer angeben. Einzelspieler oder Multiplayer dazuschreiben. [Problem melden](https://github.com/DerDoesewicht/PioneerTrainControl/issues).
 
@@ -126,3 +173,4 @@ Pioneer Train Control kontaktiert keine externen Webdienste und sammelt keine Te
 ChatGPT/Codex wurde umfangreich für C++-Code, Oberfläche, Skripte, Tests, Fehlersuche, Übersetzungen, Dokumentation und Releasetexte verwendet. Das bestehende Logo wurde mit einem KI-Bildwerkzeug erstellt. Gameplay-Screenshots und Demo-Video sind echte Spielaufnahmen. Die Mod führt im Spiel keine KI aus, ruft keinen KI-Dienst auf und sendet keine Spieldaten an einen KI-Anbieter.
 
 Von **Doesewicht**. Eine inoffizielle Mod für Satisfactory.
+

@@ -1,4 +1,6 @@
-# Pioneer Train Control 1.1.0
+# Pioneer Train Control 1.3.0
+
+**1.3.0 release preparation:** final Windows/Linux packaging and in-game acceptance of the new Unassigned items mode and milestone update are pending. The screenshots are actual gameplay captures from the preceding test build.
 
 **Your trains. Your rules.**
 
@@ -58,6 +60,51 @@ The interface follows the game's **German or English** language.
 
 ![Train Control tab in the station window](docs/images/station-tab.png)
 
+## Split mixed cargo by destination
+
+The **Train Control Splitter** has independent settings for Left, Centre and Right. Assign a station/platform and select up to **64 items per output** using the searchable checkbox list.
+
+| Output | Mode | Destination | Selected items |
+| --- | --- | --- | --- |
+| Left | Automatic | Platform 1 | Motor and Silica |
+| Centre | Automatic | Platform 2 | Coal and Sulfur |
+| Right | Unassigned items | Storage via its belt | All items not assigned to another output |
+
+In **Automatic**, each selected item is checked separately against the loading demand of the selected platform's PTC train. The belt must physically lead to that platform; choosing a destination does not create a connection.
+
+**Open** allows all items without a filter. **Closed** blocks the output.
+
+New in 1.3.0: **Unassigned items** passes only cargo not explicitly selected on another output. Assigned cargo stays reserved even when its output is closed, the train is absent or its target is already met. This is not overflow for assigned items. No platform or manual item list is required for this mode.
+
+The splitter selects matching items from its shared buffer, so a disallowed item in one fixed output slot does not hide eligible items in another slot. Items are never deleted. A full destination, or an inventory entirely filled with cargo having no eligible route, can still cause backpressure.
+
+![Selecting several items for one splitter output](docs/images/splitter-item-selection.png)
+
+![Selecting a station and its numbered freight platform](docs/images/splitter-platform-selection.png)
+
+<details>
+<summary>Splitter mode selection</summary>
+
+![Splitter mode selection in the supplied gameplay test](docs/images/splitter-modes.png)
+
+These gameplay captures precede the new Unassigned items option; the option is included in the 1.3.0 source preparation.
+
+</details>
+
+## Filter the freight platform's belt outputs
+
+The **PTC Freight Platform** has a separate filter for each belt output:
+
+- **All items**: allow all cargo.
+- **Selected items**: search and tick multiple allowed items, up to 64 per output.
+- **Closed**: block the output.
+
+Nonmatching cargo remains in the platform inventory. This filter controls the outgoing belts; the train's item rows still control wagon loading/unloading targets. **Inventory / Platform** opens the standard controls.
+
+The 1.3.0 preparation adds the platform to the existing Tier 6 **Pioneer Train Control** milestone alongside the splitter. Existing purchases receive the new recipe when the world loads. The buildings are grouped in their PTC build-menu category. Interaction and saving checks use a 300 m limit, with line of sight still required for normal interaction.
+
+![Independent multi-item filters on the PTC freight platform](docs/images/cargo-output-filter.png)
+
 ## Belt and pipe automation
 
 Enable connection automation for the stop to infer a platform's direction from its connections.
@@ -104,15 +151,15 @@ A linked train may be ready but still waiting for its partner. For example, 195/
 5. Choose AND for unloading and loading in one visit. Enable the rule and save.
 6. Start the next docking and check the transport overview.
 
-## What's new in 1.1.0
+## What's new in 1.3.0
 
-Per-item targets and AND/OR, unload→load exchanges, the station tab, connection automation and reciprocal partner selection. Completed bounded transfers now acknowledge their pending request, allowing the native docking sequence to continue. The release removes verbose periodic/transfer diagnostics while retaining visible wait reasons and targeted warnings.
+The Train Control Splitter and PTC Freight Platform add searchable, independent multi-item belt filters. Splitter routes identify station and platform, and the new Unassigned items mode provides a route for otherwise unassigned cargo. The platform joins the splitter's milestone; existing worlds retain their unlocks. The shared-buffer selection fix handles mixed stock without emitting a disallowed item.
 
 [Full release notes](CHANGELOG-DE-EN.md)
 
 ## Compatibility and feedback
 
-The 1.1.0 descriptor requires **SML ^3.12.1**. Repeated item exchanges and synchronized departures were confirmed in the supplied single-player test. Multiplayer/dedicated-server and broader fluid scenarios have not completed runtime validation for this build. The descriptor still marks the mod as beta.
+The 1.3.0 preparation targets **SML ^3.12.1** and uses matching client/server version 1.3.0. Platform filtering, loading and animation have been confirmed in the supplied gameplay tests. The new Unassigned items mode and milestone migration pass portable logic checks but still need final Unreal builds and in-game validation, including the Linux dedicated server.
 
 For a problem report, include the displayed PTC version, game version, log, train/stop rules, filters and wagon/platform stock before and after a transfer. State whether it is single-player or multiplayer. Use the [issue tracker](https://github.com/DerDoesewicht/PioneerTrainControl/issues).
 
@@ -125,3 +172,4 @@ Pioneer Train Control does not contact external web services or collect telemetr
 ChatGPT/Codex was used extensively for C++ code, UI, scripts, tests, debugging, translations, documentation and release text. The existing logo was generated with an AI image tool. Gameplay screenshots and the demo video are actual game captures. The mod does not run an AI model, call an AI service or send gameplay data to an AI provider during gameplay.
 
 Created by **Doesewicht**. An unofficial mod for Satisfactory.
+
