@@ -20,6 +20,6 @@
 - Stop the input belts and empty both inventories before dismantling. Standard freight and fluid platforms keep their existing behavior.
 - Install **1.4.0** on the server and all clients.
 
-### Ausgangsfilter · Output filters
+### Beide Inventare · Both inventories
 
-![PTC Cargo Platform with 600 computers ready to load in 12 of 48 slots and 939 silica unloaded in 5 of 48 slots](images/cargo-output-filter.png)
+![PTC Freight Platform with 12 stacks of 50 computers on the left and all 48 unloading slots free on the right](images/cargo-output-filter.png)

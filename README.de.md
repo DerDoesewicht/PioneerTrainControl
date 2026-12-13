@@ -12,17 +12,17 @@ Ein Zug liefert Silica ab und nimmt am selben Halt Computer mit. Die **PTC-Frach
 
 Beim Öffnen der Plattform siehst du **beide Inventare nebeneinander**. Die Raster zeigen die tatsächlichen Plätze mit Item-Symbolen und Stapelgrössen. Zeige auf einen Stapel, um Namen und Menge zu sehen.
 
-- **Regeln** öffnet die unten gezeigten Ausgangsfilter. Mit **Zurück zum Inventar** oder **Esc** kehrst du zurück, ohne deinen Entwurf zu verlieren. Speichere Änderungen vor dem Schliessen der Plattform.
+- **Regeln** öffnet die Filter für die beiden Ausgangsbänder. Mit **Zurück zum Inventar** oder **Esc** kehrst du zurück, ohne deinen Entwurf zu verlieren. Speichere Änderungen vor dem Schliessen der Plattform.
 - **Spielerinventar & Zugmodus** öffnet die Standardansicht zum Verschieben oder Sortieren. Dort siehst du das aktive Plattforminventar neben deinem Spielerinventar.
 
 | Inventar | Warenfluss | Bestand im Screenshot |
 | --- | --- | --- |
-| Beladen | Eingangsband → Waggon | 600 Computer · 12/48 Plätze |
-| Entladen | Waggon → gefilterte Ausgangsbänder | 939 Silica · 5/48 Plätze |
+| Beladen | Eingangsbänder → Waggon | 600 Computer · 12/48 Plätze |
+| Entladen | Waggon → gefilterte Ausgangsbänder | Leer · 0/48 Plätze |
 
-![PTC-Frachtplattform mit 600 Computern auf 12 von 48 Ladeplätzen und 939 Silica auf 5 von 48 Entladeplätzen](docs/images/cargo-output-filter.png)
+![PTC-Frachtplattform mit zwölf Stapeln zu je 50 Computern links und 48 freien Entladeplätzen rechts](docs/images/cargo-output-filter.png)
 
-**12/48** bedeutet, dass die 600 Computer zwölf der 48 Ladeplätze belegen. Selbst wenn alle 48 Ladeplätze belegt sind, kann der Waggon noch in die anderen 48 Plätze entladen.
+Links liegen **12 Stapel mit je 50 Computern** für den nächsten Zug bereit. Rechts sind alle 48 Plätze frei. Der Zug kann dort seine Lieferung abladen, bevor er die Computer mitnimmt.
 
 **Bestehender Spielstand?** Lege vor dem Update eine Sicherung an. Der bisherige Plattformmodus legt fest, welches Inventar den gesamten Bestand übernimmt. Das zweite startet leer. Sortiere gemischte Bestände vorher. Stoppe vor dem Abbau die Zufuhr und leere beide Inventare.
 

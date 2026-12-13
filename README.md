@@ -12,17 +12,17 @@ A train can drop off silica and pick up computers at the same stop. The **PTC Fr
 
 Open the platform to see **both inventories side by side**. Each grid shows the actual slot positions, item icons and stack counts. Hover over a stack for its name and quantity.
 
-- **Rules** opens the output belt filters shown below. **Back to inventories** or **Esc** takes you back without discarding edits. Save changes before closing the platform.
+- **Rules** opens the filters for both output belts. **Back to inventories** or **Esc** takes you back without discarding edits. Save changes before closing the platform.
 - **Player inventory & train mode** opens the standard game panel for moving or sorting items. That panel shows the active platform inventory alongside your player inventory.
 
 | Inventory | Route | Stock in the screenshot |
 | --- | --- | --- |
 | Load | Input belts → wagon | 600 computers · 12/48 slots |
-| Unload | Wagon → filtered output belts | 939 silica · 5/48 slots |
+| Unload | Wagon → filtered output belts | Empty · 0/48 slots |
 
-![PTC Cargo Platform with 600 computers ready to load in 12 of 48 slots and 939 silica unloaded in 5 of 48 slots](docs/images/cargo-output-filter.png)
+![PTC Freight Platform with 12 stacks of 50 computers on the left and all 48 unloading slots free on the right](docs/images/cargo-output-filter.png)
 
-**12/48** means that the 600 computers take up twelve of the 48 loading slots. Even if all 48 loading slots are full, the wagon can still unload into the other 48 slots.
+On the left, **12 stacks of 50 computers** are ready for the next train. All 48 slots on the right are free for its delivery. The wagon can unload there before picking up the computers.
 
 **Upgrading a save?** Back it up first. An existing PTC platform keeps its entire stock on the side selected by its current mode. The second inventory starts empty. Sort mixed stock before updating. Stop the supply and empty both inventories before dismantling the platform.
 
