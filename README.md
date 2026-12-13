@@ -10,6 +10,11 @@ Choose what each freight wagon loads or unloads at each station, set an individu
 
 A train can drop off silica and pick up computers at the same stop. The **PTC Freight Platform** keeps the incoming shipment separate from the next load. Each direction has the full platform capacity, even when both inventories hold the same item.
 
+Open the platform to see **both inventories side by side**. Each grid shows the actual slot positions, item icons and stack counts. Hover over a stack for its name and quantity.
+
+- **Rules** opens the output belt filters shown below. **Back to inventories** or **Esc** takes you back without discarding edits. Save changes before closing the platform.
+- **Player inventory & train mode** opens the standard game panel for moving or sorting items. That panel shows the active platform inventory alongside your player inventory.
+
 | Inventory | Route | Stock in the screenshot |
 | --- | --- | --- |
 | Load | Input belts → wagon | 600 computers · 12/48 slots |
@@ -112,7 +117,7 @@ Both outputs draw exclusively from the **unloading inventory**. Each output has 
 - **Selected items** lets you search for and select up to 64 item types per output.
 - **Closed** stops that belt. New outputs start closed.
 
-Blocked cargo stays in unloading storage. If that inventory fills up, open a matching filter and check downstream belt capacity. **Inventory / Platform** opens the standard inventory for the current train mode. The train’s item rules control what the wagon loads and unloads.
+Blocked cargo stays in unloading storage. If that inventory fills up, open a matching filter and check downstream belt capacity. **Player inventory & train mode** opens the standard inventory for the current train mode. The train’s item rules control what the wagon loads and unloads.
 
 The platform and splitter share the Tier 6 **Pioneer Train Control** milestone. Existing purchases receive the platform recipe when the world loads. Both buildings appear in the PTC build-menu category.
 

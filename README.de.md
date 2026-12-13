@@ -10,6 +10,11 @@ Lege für jeden Zug, Halt und Waggon fest, welche Ware geladen oder entladen wir
 
 Ein Zug liefert Silica ab und nimmt am selben Halt Computer mit. Die **PTC-Frachtplattform** hält die Lieferung und die nächste Ladung getrennt. Jede Richtung hat die volle Plattformkapazität, auch wenn auf beiden Seiten dasselbe Item liegt.
 
+Beim Öffnen der Plattform siehst du **beide Inventare nebeneinander**. Die Raster zeigen die tatsächlichen Plätze mit Item-Symbolen und Stapelgrössen. Zeige auf einen Stapel, um Namen und Menge zu sehen.
+
+- **Regeln** öffnet die unten gezeigten Ausgangsfilter. Mit **Zurück zum Inventar** oder **Esc** kehrst du zurück, ohne deinen Entwurf zu verlieren. Speichere Änderungen vor dem Schliessen der Plattform.
+- **Spielerinventar & Zugmodus** öffnet die Standardansicht zum Verschieben oder Sortieren. Dort siehst du das aktive Plattforminventar neben deinem Spielerinventar.
+
 | Inventar | Warenfluss | Bestand im Screenshot |
 | --- | --- | --- |
 | Beladen | Eingangsband → Waggon | 600 Computer · 12/48 Plätze |
@@ -112,7 +117,7 @@ Beide Ausgänge greifen ausschliesslich auf das **Entladeinventar** zu. Für jed
 - **Ausgewählte Items** lässt bis zu 64 ausgewählte Itemtypen pro Ausgang durch.
 - **Gesperrt** hält das Band an. Neue Ausgänge starten in diesem Modus.
 
-Gesperrte Ware bleibt im Entladeinventar. Ist es voll, öffne einen passenden Filter und prüfe, ob das Band Platz hat. **Inventar / Plattform** öffnet die Standardansicht für den aktuellen Zugmodus. Die Itemregeln des Zugs bestimmen, was der Waggon lädt oder entlädt.
+Gesperrte Ware bleibt im Entladeinventar. Ist es voll, öffne einen passenden Filter und prüfe, ob das Band Platz hat. **Spielerinventar & Zugmodus** öffnet die Standardansicht für den aktuellen Zugmodus. Die Itemregeln des Zugs bestimmen, was der Waggon lädt oder entlädt.
 
 Die Plattform und der Splitter gehören zum Tier-6-Meilenstein **Pioneer Train Control**. Bereits freigeschaltete Meilensteine erhalten das Rezept beim Laden des Spielstands. Im Baumenü findest du beide Gebäude in der PTC-Kategorie.
 
