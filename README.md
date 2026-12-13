@@ -1,14 +1,25 @@
-# Pioneer Train Control 1.3.0
-
-**1.3.0 release preparation:** final Windows/Linux packaging and in-game acceptance of the new Unassigned items mode and milestone update are pending. The screenshots are actual gameplay captures from the preceding test build.
+# Pioneer Train Control 1.4.0
 
 **Your trains. Your rules.**
 
 Choose what each freight wagon loads or unloads at each station, set an individual target for every item, and coordinate departures with a partner train.
 
-[Deutsch](README.de.md) · [Mod page](https://ficsit.app/mod/PioneerTrainControl) · [Report a problem](https://github.com/DerDoesewicht/PioneerTrainControl/issues)
+[Deutsch](README.de.md) · [Mod page](https://ficsit.app/mod/PioneerTrainControl) · [What’s new in 1.4.0](docs/RELEASE-1.4.0-DE-EN.md) · [Report a problem](https://github.com/DerDoesewicht/PioneerTrainControl/issues)
 
-![Per-item load and unload targets with AND in Pioneer Train Control 1.1.0](docs/images/item-rules.png)
+## Two inventories on one freight platform
+
+A train can drop off silica and pick up computers at the same stop. The **PTC Freight Platform** keeps the incoming shipment separate from the next load. Each direction has the full platform capacity, even when both inventories hold the same item.
+
+| Inventory | Route | Stock in the screenshot |
+| --- | --- | --- |
+| Load | Input belts → wagon | 600 computers · 12/48 slots |
+| Unload | Wagon → filtered output belts | 939 silica · 5/48 slots |
+
+![PTC Cargo Platform with 600 computers ready to load in 12 of 48 slots and 939 silica unloaded in 5 of 48 slots](docs/images/cargo-output-filter.png)
+
+**12/48** means that the 600 computers take up twelve of the 48 loading slots. Even if all 48 loading slots are full, the wagon can still unload into the other 48 slots.
+
+**Upgrading a save?** Back it up first. An existing PTC platform keeps its entire stock on the side selected by its current mode. The second inventory starts empty. Sort mixed stock before updating. Stop the supply and empty both inventories before dismantling the platform.
 
 **Gameplay demo · 54 seconds · no audio**
 
@@ -26,6 +37,8 @@ Unload motors, then load silica into the same wagon without sending the train ar
 | Silica | Silica | Load | 200 |
 
 Use AND at both stops for this example. Each stop has its own rules, and another train can use different rules at the same station. Unloading completes before loading begins in the same wagon. The platform still needs incoming stock, outgoing capacity and suitable connections.
+
+![Per-item load and unload targets with AND in Pioneer Train Control 1.1.0](docs/images/item-rules.png)
 
 ## Item rules that control the transfer
 
@@ -74,7 +87,7 @@ In **Automatic**, each selected item is checked separately against the loading d
 
 **Open** allows all items without a filter. **Closed** blocks the output.
 
-New in 1.3.0: **Unassigned items** passes only cargo not explicitly selected on another output. Assigned cargo stays reserved even when its output is closed, the train is absent or its target is already met. This is not overflow for assigned items. No platform or manual item list is required for this mode.
+**Unassigned items** passes only cargo not explicitly selected on another output. Assigned cargo stays reserved even when its output is closed, the train is absent or its target is already met. This is not overflow for assigned items. No platform or manual item list is required for this mode.
 
 The splitter selects matching items from its shared buffer, so a disallowed item in one fixed output slot does not hide eligible items in another slot. Items are never deleted. A full destination, or an inventory entirely filled with cargo having no eligible route, can still cause backpressure.
 
@@ -87,23 +100,21 @@ The splitter selects matching items from its shared buffer, so a disallowed item
 
 ![Splitter mode selection in the supplied gameplay test](docs/images/splitter-modes.png)
 
-These gameplay captures precede the new Unassigned items option; the option is included in the 1.3.0 source preparation.
+These screenshots show the available modes before **Unassigned items** was added.
 
 </details>
 
 ## Filter the freight platform's belt outputs
 
-The **PTC Freight Platform** has a separate filter for each belt output:
+Both outputs draw exclusively from the **unloading inventory**. Each output has its own filter.
 
-- **All items**: allow all cargo.
-- **Selected items**: search and tick multiple allowed items, up to 64 per output.
-- **Closed**: block the output.
+- **All items** allows any cargo in the unloading inventory.
+- **Selected items** lets you search for and select up to 64 item types per output.
+- **Closed** stops that belt. New outputs start closed.
 
-Nonmatching cargo remains in the platform inventory. This filter controls the outgoing belts; the train's item rows still control wagon loading/unloading targets. **Inventory / Platform** opens the standard controls.
+Blocked cargo stays in unloading storage. If that inventory fills up, open a matching filter and check downstream belt capacity. **Inventory / Platform** opens the standard inventory for the current train mode. The train’s item rules control what the wagon loads and unloads.
 
-The 1.3.0 preparation adds the platform to the existing Tier 6 **Pioneer Train Control** milestone alongside the splitter. Existing purchases receive the new recipe when the world loads. The buildings are grouped in their PTC build-menu category. Interaction and saving checks use a 300 m limit, with line of sight still required for normal interaction.
-
-![Independent multi-item filters on the PTC freight platform](docs/images/cargo-output-filter.png)
+The platform and splitter share the Tier 6 **Pioneer Train Control** milestone. Existing purchases receive the platform recipe when the world loads. Both buildings appear in the PTC build-menu category.
 
 ## Belt and pipe automation
 
@@ -151,21 +162,17 @@ A linked train may be ready but still waiting for its partner. For example, 195/
 5. Choose AND for unloading and loading in one visit. Enable the rule and save.
 6. Start the next docking and check the transport overview.
 
-## What's new in 1.3.0
-
-The Train Control Splitter and PTC Freight Platform add searchable, independent multi-item belt filters. Splitter routes identify station and platform, and the new Unassigned items mode provides a route for otherwise unassigned cargo. The platform joins the splitter's milestone; existing worlds retain their unlocks. The shared-buffer selection fix handles mixed stock without emitting a disallowed item.
-
-[Full release notes](CHANGELOG-DE-EN.md)
-
 ## Compatibility and feedback
 
-The 1.3.0 preparation targets **SML ^3.12.1** and uses matching client/server version 1.3.0. Platform filtering, loading and animation have been confirmed in the supplied gameplay tests. The new Unassigned items mode and milestone migration pass portable logic checks but still need final Unreal builds and in-game validation, including the Linux dedicated server.
+PTC 1.4.0 requires **SML ^3.12.1**. Install the same version of PTC on the server and all clients. The two inventories apply to the PTC solid freight platform only. Standard freight and fluid platforms retain their existing behavior.
+
+[Full changelog](CHANGELOG-DE-EN.md)
 
 For a problem report, include the displayed PTC version, game version, log, train/stop rules, filters and wagon/platform stock before and after a transfer. State whether it is single-player or multiplayer. Use the [issue tracker](https://github.com/DerDoesewicht/PioneerTrainControl/issues).
 
 ## Network usage
 
-Pioneer Train Control does not contact external web services or collect telemetry. Multiplayer uses Satisfactory's existing game connection for train/station data, cargo status, rules, partner settings, search requests and templates. Rules and templates are stored with the host/server world save. This statement covers the mod itself, not the base game or other mods.
+Pioneer Train Control does not contact external web services or collect telemetry. Multiplayer uses Satisfactory's existing game connection for train/station data, cargo status, inventory counts, rules, partner settings, search requests and templates. Rules and templates are stored with the host/server world save. This statement covers the mod itself, not the base game or other mods.
 
 ## AI usage
 

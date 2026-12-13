@@ -1,19 +1,29 @@
-# Pioneer Train Control 1.3.0
-
-**Releasevorbereitung 1.3.0:** Abschließende Windows-/Linux-Paketierung und Spielabnahme des neuen Modus Nicht zugeordnet sowie der Meilensteinergänzung stehen aus. Die Screenshots sind echte Aufnahmen des vorherigen Teststands.
+# Pioneer Train Control 1.4.0
 
 **Deine Züge. Deine Regeln.**
 
 Lege für jeden Zug, Halt und Waggon fest, welche Ware geladen oder entladen wird. Bestimme eigene Zielmengen je Item und koordiniere die Abfahrt mit einem Partnerzug.
 
-[English](README.md) · [Mod-Seite](https://ficsit.app/mod/PioneerTrainControl) · [Problem melden](https://github.com/DerDoesewicht/PioneerTrainControl/issues)
+[English](README.md) · [Mod-Seite](https://ficsit.app/mod/PioneerTrainControl) · [Neu in 1.4.0](docs/RELEASE-1.4.0-DE-EN.md) · [Problem melden](https://github.com/DerDoesewicht/PioneerTrainControl/issues)
 
-![Itemziele für Beladen und Entladen mit UND in Pioneer Train Control 1.1.0](docs/images/item-rules.png)
+## Zwei Inventare auf einer Frachtplattform
+
+Ein Zug liefert Silica ab und nimmt am selben Halt Computer mit. Die **PTC-Frachtplattform** hält die Lieferung und die nächste Ladung getrennt. Jede Richtung hat die volle Plattformkapazität, auch wenn auf beiden Seiten dasselbe Item liegt.
+
+| Inventar | Warenfluss | Bestand im Screenshot |
+| --- | --- | --- |
+| Beladen | Eingangsband → Waggon | 600 Computer · 12/48 Plätze |
+| Entladen | Waggon → gefilterte Ausgangsbänder | 939 Silica · 5/48 Plätze |
+
+![PTC-Frachtplattform mit 600 Computern auf 12 von 48 Ladeplätzen und 939 Silica auf 5 von 48 Entladeplätzen](docs/images/cargo-output-filter.png)
+
+**12/48** bedeutet, dass die 600 Computer zwölf der 48 Ladeplätze belegen. Selbst wenn alle 48 Ladeplätze belegt sind, kann der Waggon noch in die anderen 48 Plätze entladen.
+
+**Bestehender Spielstand?** Lege vor dem Update eine Sicherung an. Der bisherige Plattformmodus legt fest, welches Inventar den gesamten Bestand übernimmt. Das zweite startet leer. Sortiere gemischte Bestände vorher. Stoppe vor dem Abbau die Zufuhr und leere beide Inventare.
 
 **Gameplay-Demo · 54 Sekunden · ohne Ton**
 
 https://github.com/user-attachments/assets/ef5a06bd-db2f-4484-967b-cfedde6104e0
-
 
 ## Ein Waggon. Zwei Aufgaben. Ein Halt.
 
@@ -27,6 +37,8 @@ Motoren entladen und anschließend Silica in denselben Waggon laden, während de
 | Silica | Quarzsand / Silica | Beladen | 200 |
 
 In diesem Beispiel gilt an beiden Halten UND. Jeder Halt hat eigene Regeln; ein anderer Zug kann dieselbe Station mit anderen Regeln nutzen. Im selben Waggon wird zuerst der Entladezyklus beendet und danach beladen. Vorrat, Platz und passende Anschlüsse müssen vorhanden sein.
+
+![Itemziele für Beladen und Entladen mit UND in Pioneer Train Control 1.1.0](docs/images/item-rules.png)
 
 ## Itemregeln steuern den Transfer
 
@@ -75,7 +87,7 @@ Im Modus **Automatisch** wird jedes ausgewählte Item einzeln gegen den Ladebeda
 
 **Offen** lässt alle Items ungefiltert passieren. **Geschlossen** sperrt den Ausgang.
 
-Neu in 1.3.0: **Nicht zugeordnet** lässt nur Ware passieren, die an keinem anderen Ausgang ausdrücklich ausgewählt ist. Zugeordnete Ware bleibt auch bei einem geschlossenen Ausgang, ohne Zug oder nach Erreichen des Ziels reserviert. Dies ist keine Überlaufregel für zugeordnete Items. Eine Plattform- oder eigene Itemauswahl ist für diesen Modus nicht nötig.
+**Nicht zugeordnet** lässt nur Ware passieren, die an keinem anderen Ausgang ausdrücklich ausgewählt ist. Zugeordnete Ware bleibt auch bei einem geschlossenen Ausgang, ohne Zug oder nach Erreichen des Ziels reserviert. Dies ist keine Überlaufregel für zugeordnete Items. Eine Plattform- oder eigene Itemauswahl ist für diesen Modus nicht nötig.
 
 Passende Ware wird im gemeinsamen Splitterinventar gesucht. Ein unpassendes Item im festen Ausgangsplatz verdeckt dadurch nicht länger passende Ware in anderen Plätzen. Items werden nicht gelöscht. Volle Ziele oder ein vollständig mit nicht weiterleitbarer Ware gefülltes Inventar können weiterhin Rückstau verursachen.
 
@@ -88,23 +100,21 @@ Passende Ware wird im gemeinsamen Splitterinventar gesucht. Ein unpassendes Item
 
 ![Modusauswahl im bereitgestellten Spieltest](docs/images/splitter-modes.png)
 
-Diese Spielaufnahmen entstanden vor der neuen Option Nicht zugeordnet. Die Option ist in der Quellcode-Vorbereitung für 1.3.0 enthalten.
+Die Aufnahmen zeigen die Modusauswahl vor der Einführung von **Nicht zugeordnet**.
 
 </details>
 
 ## Bandausgänge der Frachtplattform filtern
 
-Die **PTC-Frachtplattform** bietet pro Bandausgang einen eigenen Filter:
+Beide Ausgänge greifen ausschliesslich auf das **Entladeinventar** zu. Für jeden Ausgang kannst du einen eigenen Filter setzen.
 
-- **Alle Items**: sämtliche Ware freigeben.
-- **Ausgewählte Items**: suchen und mehrere Items ankreuzen, bis zu 64 je Ausgang.
-- **Gesperrt**: den Ausgang schließen.
+- **Alle Items** gibt alle im Entladeinventar verfügbaren Waren frei.
+- **Ausgewählte Items** lässt bis zu 64 ausgewählte Itemtypen pro Ausgang durch.
+- **Gesperrt** hält das Band an. Neue Ausgänge starten in diesem Modus.
 
-Nicht passende Ware bleibt im Plattforminventar. Dieser Filter steuert die ausgehenden Bänder; die Itemzeilen des Zugs bestimmen weiterhin die Lade-/Entladeziele des Waggons. **Inventar / Plattform** öffnet die normalen Bedienelemente.
+Gesperrte Ware bleibt im Entladeinventar. Ist es voll, öffne einen passenden Filter und prüfe, ob das Band Platz hat. **Inventar / Plattform** öffnet die Standardansicht für den aktuellen Zugmodus. Die Itemregeln des Zugs bestimmen, was der Waggon lädt oder entlädt.
 
-Die Vorbereitung für 1.3.0 ergänzt die Plattform neben dem Splitter im bestehenden Tier-6-Meilenstein **Pioneer Train Control**. Bereits gekaufte Meilensteine erhalten das neue Rezept beim Laden des Spielstands. Beide Gebäude sind ihrer PTC-Baumenükategorie zugeordnet. Bedien- und Speicherprüfungen verwenden 300 m; für die normale Interaktion bleibt freie Sicht erforderlich.
-
-![Unabhängige Mehrfachfilter der PTC-Frachtplattform](docs/images/cargo-output-filter.png)
+Die Plattform und der Splitter gehören zum Tier-6-Meilenstein **Pioneer Train Control**. Bereits freigeschaltete Meilensteine erhalten das Rezept beim Laden des Spielstands. Im Baumenü findest du beide Gebäude in der PTC-Kategorie.
 
 ## Band- und Rohrautomatik
 
@@ -152,21 +162,17 @@ Mit **Kopieren und Vorlagen** kopierst du Haltregeln oder speicherst eine benann
 5. Für Entladen und Beladen am selben Halt UND wählen, Regel aktivieren und speichern.
 6. Den nächsten Dockvorgang beginnen und die Transportübersicht prüfen.
 
-## Neu in 1.3.0
-
-Train Control Splitter und PTC-Frachtplattform ergänzen durchsuchbare, unabhängige Mehrfachfilter für Bänder. Splitterrouten zeigen Bahnhof und Plattform; Nicht zugeordnet bietet eine Route für sonst nicht zugewiesene Ware. Die Plattform kommt in den gemeinsamen Meilenstein, bestehende Freischaltungen bleiben erhalten. Die korrigierte Auswahl im gemeinsamen Inventar verarbeitet gemischten Bestand, ohne unzulässige Items auszugeben.
-
-[Vollständiger Changelog](CHANGELOG-DE-EN.md)
-
 ## Kompatibilität und Rückmeldungen
 
-Die Vorbereitung für 1.3.0 setzt **SML ^3.12.1** voraus; Client und Server verwenden beide 1.3.0. Plattformfilter, Beladung und Animation wurden in den bereitgestellten Spieltests bestätigt. Der neue Modus Nicht zugeordnet und die Meilensteinmigration bestehen portable Logikprüfungen; abschließende Unreal-Builds und Spieltests einschließlich Linux-Server stehen noch aus.
+PTC 1.4.0 benötigt **SML ^3.12.1**. Verwende auf dem Server und allen Clients dieselbe PTC-Version. Das Doppelinventar gilt nur für die PTC-Frachtplattform für Feststoffe. Normale Frachtplattformen und Flüssigplattformen behalten ihr bisheriges Verhalten.
+
+[Vollständiger Changelog](CHANGELOG-DE-EN.md)
 
 Bitte bei Fehlern PTC-Version, Spielversion, Log, Regeln, Filter sowie Waggon-/Plattformbestände vor und nach dem Transfer angeben. Einzelspieler oder Multiplayer dazuschreiben. [Problem melden](https://github.com/DerDoesewicht/PioneerTrainControl/issues).
 
 ## Netzwerkverwendung
 
-Pioneer Train Control kontaktiert keine externen Webdienste und sammelt keine Telemetrie. Im Multiplayer wird die bestehende Spielverbindung für Zug-/Stationsdaten, Frachtstatus, Regeln, Partner, Suchanfragen und Vorlagen verwendet. Regeln und Vorlagen werden im Spielstand des Hosts/Servers gespeichert. Diese Aussage betrifft die Mod selbst, nicht das Spiel oder andere Mods.
+Pioneer Train Control kontaktiert keine externen Webdienste und sammelt keine Telemetrie. Im Multiplayer wird die bestehende Spielverbindung für Zug-/Stationsdaten, Frachtstatus, Inventarbestände, Regeln, Partner, Suchanfragen und Vorlagen verwendet. Regeln und Vorlagen werden im Spielstand des Hosts/Servers gespeichert. Diese Aussage betrifft die Mod selbst, nicht das Spiel oder andere Mods.
 
 ## KI-Verwendung
 
