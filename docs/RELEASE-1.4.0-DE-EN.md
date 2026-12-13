@@ -22,4 +22,4 @@
 
 ### Beide Inventare · Both inventories
 
-![PTC Freight Platform with 12 stacks of 50 computers on the left and all 48 unloading slots free on the right](images/cargo-output-filter.png)
+![PTC Freight Platform with 6,743 silica ready to load on the left and 394 unloaded computers on the right](images/cargo-output-filter.png)

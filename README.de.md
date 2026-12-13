@@ -8,7 +8,7 @@ Lege für jeden Zug, Halt und Waggon fest, welche Ware geladen oder entladen wir
 
 ## Zwei Inventare auf einer Frachtplattform
 
-Ein Zug liefert Silica ab und nimmt am selben Halt Computer mit. Die **PTC-Frachtplattform** hält die Lieferung und die nächste Ladung getrennt. Jede Richtung hat die volle Plattformkapazität, auch wenn auf beiden Seiten dasselbe Item liegt.
+Ein Zug liefert Computer ab und nimmt am selben Halt Silica mit. Die **PTC-Frachtplattform** hält die Lieferung und die nächste Ladung getrennt. Jede Richtung hat die volle Plattformkapazität, auch wenn auf beiden Seiten dasselbe Item liegt.
 
 Beim Öffnen der Plattform siehst du **beide Inventare nebeneinander**. Die Raster zeigen die tatsächlichen Plätze mit Item-Symbolen und Stapelgrössen. Zeige auf einen Stapel, um Namen und Menge zu sehen.
 
@@ -17,12 +17,12 @@ Beim Öffnen der Plattform siehst du **beide Inventare nebeneinander**. Die Rast
 
 | Inventar | Warenfluss | Bestand im Screenshot |
 | --- | --- | --- |
-| Beladen | Eingangsbänder → Waggon | 600 Computer · 12/48 Plätze |
-| Entladen | Waggon → gefilterte Ausgangsbänder | Leer · 0/48 Plätze |
+| Beladen | Eingangsbänder → Waggon | 6’743 Silica · 34/48 Plätze |
+| Entladen | Waggon → gefilterte Ausgangsbänder | 394 Computer · 8/48 Plätze |
 
-![PTC-Frachtplattform mit zwölf Stapeln zu je 50 Computern links und 48 freien Entladeplätzen rechts](docs/images/cargo-output-filter.png)
+![PTC-Frachtplattform mit 6’743 Silica zum Beladen links und 394 entladenen Computern rechts](docs/images/cargo-output-filter.png)
 
-Links liegen **12 Stapel mit je 50 Computern** für den nächsten Zug bereit. Rechts sind alle 48 Plätze frei. Der Zug kann dort seine Lieferung abladen, bevor er die Computer mitnimmt.
+Die Zahlen über den Rastern zeigen die belegten Plätze. Links warten 33 volle Stapel Silica und ein Stapel mit 143 Stück. Rechts können die Ausgangsbänder die 394 Computer abtransportieren. Sie greifen dabei nur auf das Entladeinventar zu.
 
 **Bestehender Spielstand?** Lege vor dem Update eine Sicherung an. Der bisherige Plattformmodus legt fest, welches Inventar den gesamten Bestand übernimmt. Das zweite startet leer. Sortiere gemischte Bestände vorher. Stoppe vor dem Abbau die Zufuhr und leere beide Inventare.
 

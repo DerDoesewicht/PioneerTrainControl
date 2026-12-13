@@ -8,7 +8,7 @@ Choose what each freight wagon loads or unloads at each station, set an individu
 
 ## Two inventories on one freight platform
 
-A train can drop off silica and pick up computers at the same stop. The **PTC Freight Platform** keeps the incoming shipment separate from the next load. Each direction has the full platform capacity, even when both inventories hold the same item.
+A train can drop off computers and pick up silica at the same stop. The **PTC Freight Platform** keeps the incoming shipment separate from the next load. Each direction has the full platform capacity, even when both inventories hold the same item.
 
 Open the platform to see **both inventories side by side**. Each grid shows the actual slot positions, item icons and stack counts. Hover over a stack for its name and quantity.
 
@@ -17,12 +17,12 @@ Open the platform to see **both inventories side by side**. Each grid shows the 
 
 | Inventory | Route | Stock in the screenshot |
 | --- | --- | --- |
-| Load | Input belts → wagon | 600 computers · 12/48 slots |
-| Unload | Wagon → filtered output belts | Empty · 0/48 slots |
+| Load | Input belts → wagon | 6,743 silica · 34/48 slots |
+| Unload | Wagon → filtered output belts | 394 computers · 8/48 slots |
 
-![PTC Freight Platform with 12 stacks of 50 computers on the left and all 48 unloading slots free on the right](docs/images/cargo-output-filter.png)
+![PTC Freight Platform with 6,743 silica ready to load on the left and 394 unloaded computers on the right](docs/images/cargo-output-filter.png)
 
-On the left, **12 stacks of 50 computers** are ready for the next train. All 48 slots on the right are free for its delivery. The wagon can unload there before picking up the computers.
+The counters above the grids show occupied slots. On the left, 33 full stacks of silica and one stack of 143 are ready to load. On the right, the output belts can take the 394 computers without touching the silica.
 
 **Upgrading a save?** Back it up first. An existing PTC platform keeps its entire stock on the side selected by its current mode. The second inventory starts empty. Sort mixed stock before updating. Stop the supply and empty both inventories before dismantling the platform.
 
