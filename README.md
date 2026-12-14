@@ -1,32 +1,67 @@
-# Pioneer Train Control 1.4.0
+# Pioneer Train Control 1.6.3
 
-**Your trains. Your rules.**
+[Deutsch](README.de.md) · [Mod page](https://ficsit.app/mod/PioneerTrainControl) · [Release notes](docs/RELEASE-1.6.3-DE-EN.md) · [Report a problem](https://github.com/DerDoesewicht/PioneerTrainControl/issues)
 
-Choose what each freight wagon loads or unloads at each station, set an individual target for every item, and coordinate departures with a partner train.
+Unload computers, pick up silica and leave the water wagon untouched, all at the same stop. Pioneer Train Control lets you choose the cargo, target and departure conditions for each wagon at each timetable stop.
 
-[Deutsch](README.de.md) · [Mod page](https://ficsit.app/mod/PioneerTrainControl) · [What’s new in 1.4.0](docs/RELEASE-1.4.0-DE-EN.md) · [Report a problem](https://github.com/DerDoesewicht/PioneerTrainControl/issues)
+![A locomotive, a freight car and a tank car at three adjoining 16 m PTC modules](docs/images/1.6.3/platforms.png)
 
-## Two inventories on one freight platform
+**New in 1.6.3** · Watch a container or tank descend from the overhead bay onto an empty wagon. A full unload lifts it back into the bay. On a partial transfer the body stays on the wagon, and the fluid coupling moves to the tank hatch.
 
-A train can drop off computers and pick up silica at the same stop. The **PTC Freight Platform** keeps the incoming shipment separate from the next load. Each direction has the full platform capacity, even when both inventories hold the same item.
+## Set up your first stop
 
-Open the platform to see **both inventories side by side**. Each grid shows the actual slot positions, item icons and stack counts. Hover over a stack for its name and quantity.
+1. Install Pioneer Train Control with Satisfactory Mod Manager. Unlock **Pioneer Train Control** in HUB Tier 6. If you already unlocked it, load your save to receive the added recipes.
+2. Build a station and align one platform with each following vehicle. Connect belts or pipes, then open **Rules** on each PTC platform. New outputs start closed.
+3. Create the timetable. Open **Train Control** at the station or type `/ptc` in chat. Select the train and stop.
+4. Set up each wagon, enable the stop rule and save. Changes take effect on the next docking. Check the **Transport overview** for unmet targets.
 
-- **Rules** opens the filters for both output belts. **Back to inventories** or **Esc** takes you back without discarding edits. Save changes before closing the platform.
-- **Player inventory & train mode** opens the standard game panel for moving or sorting items. That panel shows the active platform inventory alongside your player inventory.
-
-| Inventory | Route | Stock in the screenshot |
+| Wagon | Rule at this stop | What happens |
 | --- | --- | --- |
-| Load | Input belts → wagon | 6,743 silica · 34/48 slots |
-| Unload | Wagon → filtered output belts | 394 computers · 8/48 slots |
+| 1 · Freight | Unload computers to 0 **AND** load silica to 1,000 | The wagon delivers all computers, then picks up enough silica to reach 1,000. |
+| 2 · Water | **Do nothing** | The water stays aboard. This wagon adds no waiting condition. |
 
-![PTC Freight Platform with 6,743 silica ready to load on the left and 394 unloaded computers on the right](docs/images/cargo-output-filter.png)
+**Ignore** skips the ordinary departure target. **Do nothing** also skips loading, unloading and item targets for that wagon at this stop. Other wagons, minimum waits, timeouts and partner trains still count.
 
-The counters above the grids show occupied slots. On the left, 33 full stacks of silica and one stack of 143 are ready to load. On the right, the output belts can take the 394 computers without touching the silica.
+## Build a compact station
 
-**Upgrading a save?** Back it up first. An existing PTC platform keeps its entire stock on the side selected by its current mode. The second inventory starts empty. Sort mixed stock before updating. Stop the supply and empty both inventories before dismantling the platform.
+Search for **PTC 16 m**. Each module occupies two by two foundations. You can run two stations side by side with their track centres 16 m apart.
 
-**Gameplay demo · 54 seconds · no audio**
+| Modules | Options |
+| --- | --- |
+| 2 stations | Cabin and power connector on the left or right, viewed in the direction of travel |
+| 2 freight platforms | Side or bottom belt connections |
+| 2 fluid platforms | Side or bottom pipe connections |
+| 1 empty platform | Space for another locomotive or a wagon that needs no transfer |
+
+![Train Station 62 above the track on the front of the compact station](docs/images/1.6.3/train-station.png)
+
+The timetable name appears on both ends of the station. Long names scale to fit. Rotate a side platform 180° to face the connections the other way. Check the input and output positions after rotating.
+
+![Side connections on the turquoise fluid platform and the orange freight platform](docs/images/1.6.3/connections.png)
+
+**Bottom connections** sit below the track and face sideways. When you build on flat 1, 2 or 4 m foundations, the connection box adjusts to the thickness. Leave 4 m below for the box plus space for belt lifts or pipes. Rebuild the platform if you change the foundation thickness later.
+
+## Move liquids and gases
+
+Each PTC fluid platform has two separate tanks with **3,200 m³ each** at standard capacity. The left tank feeds the train. The right tank receives deliveries and feeds the outlet pipes. Each tank holds one liquid or gas at a time. The two tanks can hold different products.
+
+![Two 3,200 m³ tanks with water flowing into the left tank at 1,200 m³/min through each inlet](docs/images/1.6.3/fluid-tanks.png)
+
+Here the two inlet pipes deliver **1,200 m³/min each**, for **2,400 m³/min** in total. The loading tank holds 2,301.225 m³ of water and the unloading tank is empty. **Flow** shows the measured rate. The other columns show the connected pipe limit and the PTC port limit. Supply, pipes and available tank space determine the actual rate.
+
+- For an empty wagon, select **Choose liquid or gas**, then set **Full** or **Empty** and a percentage. The wagon view shows the contents in m³.
+- To switch products at one stop, choose **Unload → Load** and select two different products. The wagon must empty before it can take the second product. Empty the connected pipe network before changing the product in a tank.
+- Open the desired outlets under **Rules**. If a pipe stays empty, check the right tank and the outlet filter first.
+
+## Take cargo from either inventory
+
+A PTC freight platform has **48 slots per direction** at standard capacity. Input belts feed the left inventory. Output belts draw only from the right. Click a stack to take it or choose **Take all** on that side. Anything that does not fit stays in the platform. Access can pause during a transfer.
+
+![6,743 silica in loading storage and 394 computers in unloading storage](docs/images/cargo-output-filter.png)
+
+In this earlier view, 6,743 silica are ready to load and 394 computers are ready to leave by belt. Use **Rules** for the two output filters. **Player inventory & train mode** opens the standard panel for sorting the active side.
+
+**Earlier gameplay demo · 54 seconds · no audio**
 
 https://github.com/user-attachments/assets/ef5a06bd-db2f-4484-967b-cfedde6104e0
 
@@ -49,18 +84,18 @@ Use AND at both stops for this example. Each stop has its own rules, and another
 
 Each solid-freight wagon can have up to **16 different item rows** at a stop.
 
-- **Load:** transfer the selected item up to its target stock in the wagon.
-- **Unload:** transfer it out until the configured remaining stock is reached; **0** means empty that item.
-- **AND:** all item targets in this wagon must be satisfied.
-- **OR:** any item target in this wagon may satisfy its item conditions.
+- **Load** adds the selected item until the wagon reaches its target stock.
+- **Unload** removes the selected item until its stock reaches the target. Enter **0** to remove all of it.
+- **AND** requires every item target in the wagon.
+- **OR** allows any one item target to satisfy the wagon’s item conditions.
 
-Targets are stock levels, not an additional quantity per visit. Loading to 150 with 40 already aboard needs 110 more. Unloading to 20 with 150 aboard removes 130.
+Each target specifies the stock that should remain in the wagon. Loading to 150 with 40 already aboard needs 110 more. Unloading to 20 with 150 aboard removes 130.
 
-New item rows limit the actual transfer to their target. Existing **Full / Empty / Amount / Ignore** wagon rules remain available; their percentage and legacy amount targets control departure, and a native transfer cycle may move more than a partial target.
+New item rows limit the actual transfer to their target. Existing **Full / Empty / Amount / Ignore** wagon rules remain available. Their percentage and legacy amount targets control departure, and a native transfer cycle may move more than a partial target.
 
-AND/OR applies within one wagon. Other wagon conditions, minimum waits and partner conditions still apply. OR can permit departure before loading when an unloading target is already satisfied—use AND for a complete exchange.
+AND/OR applies within one wagon. Other wagon conditions, minimum waits and partner conditions still apply. OR can permit departure before loading when an unloading target is already satisfied. Use AND for a complete exchange.
 
-Item rows currently support **solid cargo**. They do not provide multiple fluid types or fluid quantities in one wagon.
+Item rows apply to **solid cargo**. For a liquid or gas, select the product and use a percentage target.
 
 ## Cargo protection
 
@@ -88,7 +123,7 @@ The **Train Control Splitter** has independent settings for Left, Centre and Rig
 | Centre | Automatic | Platform 2 | Coal and Sulfur |
 | Right | Unassigned items | Storage via its belt | All items not assigned to another output |
 
-In **Automatic**, each selected item is checked separately against the loading demand of the selected platform's PTC train. The belt must physically lead to that platform; choosing a destination does not create a connection.
+In **Automatic**, each selected item is checked separately against the loading demand of the selected platform's PTC train. The belt must physically lead to that platform. Choosing a destination does not create a connection.
 
 **Open** allows all items without a filter. **Closed** blocks the output.
 
@@ -119,7 +154,7 @@ Both outputs draw exclusively from the **unloading inventory**. Each output has 
 
 Blocked cargo stays in unloading storage. If that inventory fills up, open a matching filter and check downstream belt capacity. **Player inventory & train mode** opens the standard inventory for the current train mode. The train’s item rules control what the wagon loads and unloads.
 
-The platform and splitter share the Tier 6 **Pioneer Train Control** milestone. Existing purchases receive the platform recipe when the world loads. Both buildings appear in the PTC build-menu category.
+The station modules, platforms and splitter all appear in the PTC build category.
 
 ## Belt and pipe automation
 
@@ -132,17 +167,17 @@ Enable connection automation for the stop to infer a platform's direction from i
 | Inputs and outputs | Keep the existing mode |
 | No connections | Keep the existing mode |
 
-Explicit cargo rules take priority. Connection automation alone cannot determine which direction you intend when both sides are connected; use item rules for an unload→load exchange. Busy platforms are not switched in the middle of an active transfer.
+Explicit cargo rules take priority. Connection automation alone cannot determine which direction you intend when both sides are connected. Use item rules for an unload→load exchange. Busy platforms are not switched in the middle of an active transfer.
 
 ![Loading and unloading policies and belt/pipe automation](docs/images/load-unload.png)
 
 ## Depart together
 
-Select a partner train and its stop. PTC creates the reciprocal link, so the partner also points back to the original train. Both linked stops must be at different stations where the trains can dock together. Activate and save both rules before pairing; partner selection immediately saves both directions.
+Select a partner train and its stop. PTC creates the reciprocal link, so the partner also points back to the original train. Both linked stops must be at different stations where the trains can dock together. Activate and save both rules before pairing. Partner selection immediately saves both directions.
 
 When both trains satisfy their conditions and minimum waits, PTC releases them together. Signals and route availability still determine when each train physically moves.
 
-Linked stops use an **emergency timeout** instead of the ordinary wagon timeout. A value of **0** waits indefinitely. Emergency expiry or manual release releases the affected train; it does not mark the cargo goals as completed.
+Linked stops use an **emergency timeout** instead of the ordinary wagon timeout. A value of **0** waits indefinitely. Emergency expiry or manual release releases the affected train. It does not mark the cargo goals as completed.
 
 ![Reciprocal partner settings with emergency timeout](docs/images/synchronized-departure.png)
 
@@ -150,26 +185,19 @@ Linked stops use an **emergency timeout** instead of the ordinary wagon timeout.
 
 The **Transport overview** shows the current station or destination, wagon fill, waiting time, wait reason and last release reason. Search by train name, filter the list or select a train to edit its rules. The overview refreshes about every five seconds.
 
-A linked train may be ready but still waiting for its partner. For example, 195/200 silica with no silica left in the loading platform is a supply shortage: supply the missing five items.
+A linked train may be ready but still waiting for its partner. For example, 195/200 silica with no silica left in the loading platform means the platform needs five more silica.
 
 ![Transport overview showing the partner wait and pending item targets](docs/images/transport-overview.png)
 
 ## Reuse a setup
 
-**Copy and templates** lets you copy stop rules or save a named template in the world. Rules map by freight-wagon position, so the wagon counts must match. Pasted rules remain a draft until saved; review their items and targets before applying them.
-
-## Quick start
-
-1. Install the compiled mod with Satisfactory Mod Manager. A source/build ZIP is for development and must be built and packaged first.
-2. Create the train's timetable and connect the freight platforms to stock and storage.
-3. Open the station's Train Control tab or use `/ptc`.
-4. Select the train and stop. Add each solid item, direction and target.
-5. Choose AND for unloading and loading in one visit. Enable the rule and save.
-6. Start the next docking and check the transport overview.
+**Copy and templates** lets you copy stop rules or save a named template in the world. Rules map by freight-wagon position, so the wagon counts must match. Pasted rules remain a draft until saved. Review their items and targets before applying them.
 
 ## Compatibility and feedback
 
-PTC 1.4.0 requires **SML ^3.12.1**. Install the same version of PTC on the server and all clients. The two inventories apply to the PTC solid freight platform only. Standard freight and fluid platforms retain their existing behavior.
+PTC 1.6.3 targets **Satisfactory CL 520140 and later** with SML `^3.12.1`. Use the same PTC version on the server and all clients. Separate inventories and tanks are features of PTC platforms. Standard game platforms keep their original storage.
+
+Back up your save before updating. When upgrading from a single PTC inventory, its mode determines which side keeps the existing stock. Stop the supply before dismantling. PTC includes both solid inventories in the refund. Drain the tanks first if you want to keep their contents.
 
 [Full changelog](CHANGELOG-DE-EN.md)
 
@@ -184,4 +212,3 @@ Pioneer Train Control does not contact external web services or collect telemetr
 ChatGPT/Codex was used extensively for C++ code, UI, scripts, tests, debugging, translations, documentation and release text. The existing logo was generated with an AI image tool. Gameplay screenshots and the demo video are actual game captures. The mod does not run an AI model, call an AI service or send gameplay data to an AI provider during gameplay.
 
 Created by **Doesewicht**. An unofficial mod for Satisfactory.
-
